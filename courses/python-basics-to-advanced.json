@@ -1,0 +1,1461 @@
+{
+  "id": "python-basics-to-advanced",
+  "title": "Python 从入门到精通",
+  "description": "系统学习 Python 编程，从基础语法到高级特性，通过交互式练习掌握每个概念",
+  "level": "beginner",
+  "language": "zh-CN",
+  "lessons": [
+    {
+      "id": "hello-python",
+      "title": "你好，Python！",
+      "sections": [
+        {
+          "title": "什么是 Python？",
+          "content": "Python 是一门高级、通用的编程语言，由 Guido van Rossum 于 1991 年发布。它以简洁、易读的语法著称，被誉为'可执行的伪代码'。\n\nPython 的应用领域非常广泛：\n- Web 开发（Django, Flask）\n- 数据科学与机器学习（Pandas, NumPy, TensorFlow）\n- 自动化脚本\n- 游戏开发\n- 网络爬虫\n- 桌面应用程序"
+        },
+        {
+          "title": "第一个 Python 程序",
+          "content": "在 Python 中，使用 print() 函数将内容输出到屏幕。这是你与程序交互的最基本方式。\n\nprint() 函数可以：\n- 输出字符串：print('Hello')\n- 输出数字：print(42)\n- 输出多个内容，用逗号分隔：print('a', 'b')，会自动用空格分隔",
+          "example": {
+            "code": "print('Hello, World!')\nprint(2024)\nprint('Python', 'is', 'fun')",
+            "output": "Hello, World!\n2024\nPython is fun"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 print() 函数输出 'Hello, Python!'（注意大小写和标点符号）",
+          "starter_code": "# 在这里编写你的代码\n",
+          "expected_output": "Hello, Python!",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用一个 print() 语句，输出三个单词 'I', 'love', 'coding'，让它们之间用空格分隔",
+          "starter_code": "# 使用一个 print() 输出三个单词\n",
+          "expected_output": "I love coding",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 print() 输出你的姓名（用拼音或中文都可以）",
+          "starter_code": "# 输出你的姓名\n",
+          "expected_contains": ["print"],
+          "validation_type": "contains"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "variables",
+      "title": "变量与数据类型",
+      "sections": [
+        {
+          "title": "什么是变量？",
+          "content": "变量是用来存储数据的容器。你可以把变量想象成一个贴了标签的盒子，里面装着数据。\n\n在 Python 中创建变量非常简单，不需要声明类型，直接赋值即可：\n- 变量名只能包含字母、数字和下划线\n- 变量名不能以数字开头\n- 变量名区分大小写（Name 和 name 是不同的变量）\n- 不能使用 Python 关键字作为变量名（如 if, for, class 等）",
+          "example": {
+            "code": "name = 'Alice'\nage = 25\nheight = 1.65\n\nprint(name)\nprint(age)\nprint(height)",
+            "output": "Alice\n25\n1.65"
+          }
+        },
+        {
+          "title": "数据类型",
+          "content": "Python 有几种基本的数据类型：\n\n- int（整数）：如 42, -7, 0 — 用于表示整数\n- float（浮点数）：如 3.14, -0.5, 2.0 — 用于表示小数\n- str（字符串）：如 'hello', \"world\" — 用于表示文本\n- bool（布尔值）：True 或 False — 用于表示真假\n\n使用 type() 函数可以查看变量的类型。",
+          "example": {
+            "code": "x = 10\ny = 3.14\nz = 'Hello'\nis_active = True\n\nprint(type(x))\nprint(type(y))\nprint(type(z))\nprint(type(is_active))",
+            "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>"
+          }
+        },
+        {
+          "title": "变量的重新赋值",
+          "content": "变量的值可以随时改变。当你给一个已存在的变量赋新值时，旧值会被覆盖。\n\nPython 还支持同时给多个变量赋值：a, b = 1, 2",
+          "example": {
+            "code": "count = 1\ncount = 2\ncount = 3\nprint(count)\n\na, b = 10, 20\nprint(a, b)\na, b = b, a\nprint(a, b)",
+            "output": "3\n10 20\n20 10"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "创建一个名为 city 的变量，赋值为 'Beijing'，然后打印它",
+          "starter_code": "# 创建变量 city 并赋值\n\n# 打印 city 的值\n",
+          "expected_output": "Beijing",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建三个变量：name = 'Tom'，age = 20，score = 95.5，然后分别打印它们的类型",
+          "starter_code": "name = 'Tom'\nage = 20\nscore = 95.5\n\n# 打印每个变量的类型\n",
+          "expected_output": "<class 'str'>\n<class 'int'>\n<class 'float'>",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建变量 a = 10 和 b = 20，然后交换它们的值（使用 Python 的多重赋值），最后打印 a 和 b",
+          "starter_code": "a = 10\nb = 20\n# 交换 a 和 b 的值\n\nprint(a)\nprint(b)",
+          "expected_output": "20\n10",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建变量 x = 100，然后将其重新赋值为 200，打印最终的值",
+          "starter_code": "# 创建变量 x\n\n# 重新赋值\n\n# 打印\n",
+          "expected_output": "200",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "basic-operators",
+      "title": "基本运算符",
+      "sections": [
+        {
+          "title": "算术运算符",
+          "content": "Python 支持以下算术运算符：\n\n- + 加法：3 + 2 = 5\n- - 减法：3 - 2 = 1\n- * 乘法：3 * 2 = 6\n- / 除法：7 / 2 = 3.5（结果总是浮点数）\n- // 整除：7 // 2 = 3（向下取整）\n- % 取余（模）：7 % 2 = 1（返回除法的余数）\n- ** 幂运算：2 ** 3 = 8（2 的 3 次方）",
+          "example": {
+            "code": "a = 10\nb = 3\n\nprint(a + b)   # 加法: 13\nprint(a - b)   # 减法: 7\nprint(a * b)   # 乘法: 30\nprint(a / b)   # 除法: 3.333...\nprint(a // b)  # 整除: 3\nprint(a % b)   # 取余: 1\nprint(a ** b)  # 幂: 1000",
+            "output": "13\n7\n30\n3.3333333333333335\n3\n1\n1000"
+          }
+        },
+        {
+          "title": "比较运算符",
+          "content": "比较运算符用于比较两个值，返回 True 或 False：\n\n- == 等于：5 == 5 → True\n- != 不等于：5 != 3 → True\n- > 大于：5 > 3 → True\n- < 小于：5 < 3 → False\n- >= 大于等于：5 >= 5 → True\n- <= 小于等于：5 <= 3 → False",
+          "example": {
+            "code": "print(5 == 5)\nprint(5 != 3)\nprint(10 > 5)\nprint(3 < 2)\nprint(5 >= 5)",
+            "output": "True\nTrue\nTrue\nFalse\nTrue"
+          }
+        },
+        {
+          "title": "运算符优先级",
+          "content": "运算符有优先级，与数学中的规则类似：\n1. ** 幂运算（最高）\n2. * / // % 乘除\n3. + - 加减（最低）\n\n使用括号 () 可以改变运算顺序，建议在不明确时使用括号。",
+          "example": {
+            "code": "print(2 + 3 * 4)     # 先乘后加: 14\nprint((2 + 3) * 4)   # 先加后乘: 20\nprint(2 ** 3 * 2)    # 先幂后乘: 16",
+            "output": "14\n20\n16"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "计算 2 的 10 次方并打印结果",
+          "starter_code": "# 计算 2 的 10 次方\n",
+          "expected_output": "1024",
+          "validation_type": "output"
+        },
+        {
+          "task": "计算 17 除以 5 的商（整除）和余数，分别打印两行",
+          "starter_code": "# 计算商和余数\n",
+          "expected_output": "3\n2",
+          "validation_type": "output"
+        },
+        {
+          "task": "计算表达式 (3 + 5) * 2 - 4 的结果并打印",
+          "starter_code": "# 计算表达式\n",
+          "expected_output": "12",
+          "validation_type": "output"
+        },
+        {
+          "task": "判断 100 是否能被 7 整除（使用 % 运算符），打印 True 或 False",
+          "starter_code": "# 判断 100 是否能被 7 整除\n",
+          "expected_output": "False",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "strings",
+      "title": "字符串操作",
+      "sections": [
+        {
+          "title": "创建字符串",
+          "content": "字符串是 Python 中表示文本的数据类型。可以用单引号、双引号或三引号创建：\n\n- 单引号：'hello'\n- 双引号：\"world\"\n- 三引号：'''多行文本''' 或 \"\"\"多行文本\"\"\"\n\n单引号和双引号功能相同，可以互相嵌套：\"He said 'hello'\"",
+          "example": {
+            "code": "s1 = 'Hello'\ns2 = \"World\"\ns3 = '''这是\n多行\n文本'''\n\nprint(s1)\nprint(s2)\nprint(s3)",
+            "output": "Hello\nWorld\n这是\n多行\n文本"
+          }
+        },
+        {
+          "title": "字符串拼接和重复",
+          "content": "字符串可以使用运算符进行操作：\n\n- + 拼接：将两个字符串连接起来\n- * 重复：将字符串重复多次\n\n注意：字符串和数字不能直接相加，需要先将数字转换为字符串 str()。",
+          "example": {
+            "code": "first = 'Hello'\nsecond = 'World'\nprint(first + ' ' + second)\n\nprint('Ha' * 3)\nprint('-' * 20)",
+            "output": "Hello World\nHaHaHa\n--------------------"
+          }
+        },
+        {
+          "title": "字符串索引和切片",
+          "content": "字符串中的每个字符都有索引位置：\n- 正向索引：从 0 开始，0 是第一个字符\n- 反向索引：从 -1 开始，-1 是最后一个字符\n\n切片语法：string[start:end:step]\n- start：起始位置（包含）\n- end：结束位置（不包含）\n- step：步长（可选）",
+          "example": {
+            "code": "s = 'Python'\nprint(s[0])     # 第一个字符\nprint(s[-1])    # 最后一个字符\nprint(s[0:3])   # 前三个字符\nprint(s[::2])   # 每隔一个字符\nprint(s[::-1])  # 反转字符串",
+            "output": "P\nn\nPyt\nPto\nnohtyP"
+          }
+        },
+        {
+          "title": "字符串常用方法",
+          "content": "字符串有许多内置方法：\n\n- .upper() — 转大写\n- .lower() — 转小写\n- .strip() — 去除两端空白字符\n- .replace(old, new) — 替换\n- .split(sep) — 按分隔符拆分\n- .join(iterable) — 连接字符串\n- .find(sub) — 查找子串位置\n- .count(sub) — 统计出现次数\n- .startswith(prefix) — 是否以...开头\n- .endswith(suffix) — 是否以...结尾\n\n注意：字符串是不可变的，所有方法都返回新字符串，不会修改原字符串。",
+          "example": {
+            "code": "s = '  Hello, World!  '\nprint(s.strip())\nprint(s.strip().upper())\nprint(s.strip().replace('World', 'Python'))\n\nwords = 'apple,banana,orange'.split(',')\nprint(words)\n\nprint('hello'.count('l'))\nprint('hello world'.startswith('hello'))",
+            "output": "Hello, World!\nHELLO, WORLD!\nHello, Python!\n['apple', 'banana', 'orange']\n2\nTrue"
+          }
+        },
+        {
+          "title": "len() 函数",
+          "content": "len() 函数用于获取字符串的长度（字符数量）。",
+          "example": {
+            "code": "s = 'Python'\nprint(len(s))\nprint(len('Hello World'))",
+            "output": "6\n11"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义 first = 'Hello' 和 second = 'World'，将它们用空格拼接后打印",
+          "starter_code": "first = 'Hello'\nsecond = 'World'\n# 拼接并打印\n",
+          "expected_output": "Hello World",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义字符串 s = 'Python'，将其转换为大写并打印",
+          "starter_code": "s = 'Python'\n# 转换为大写并打印\n",
+          "expected_output": "PYTHON",
+          "validation_type": "output"
+        },
+        {
+          "task": "打印字符串 'Hello' 重复 3 次的结果",
+          "starter_code": "# 打印 'Hello' 重复 3 次\n",
+          "expected_output": "HelloHelloHello",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义 s = 'Hello, World!'，使用切片获取 'World' 这个子串并打印",
+          "starter_code": "s = 'Hello, World!'\n# 使用切片获取 'World'\n",
+          "expected_output": "World",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义 s = '  Python  '，去除两端空格后打印其长度",
+          "starter_code": "s = '  Python  '\n# 去除空格并打印长度\n",
+          "expected_output": "6",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义 s = 'apple,banana,orange'，按逗号拆分后打印结果列表",
+          "starter_code": "s = 'apple,banana,orange'\n# 拆分并打印\n",
+          "expected_output": "['apple', 'banana', 'orange']",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "strings"
+    },
+    {
+      "id": "f-strings",
+      "title": "f-string 字符串格式化",
+      "sections": [
+        {
+          "title": "什么是 f-string？",
+          "content": "f-string（格式化字符串字面值）是 Python 3.6 引入的强大字符串格式化方法。\n\n在字符串前加 f 或 F，然后在 {} 中放入变量或表达式：\n- f'Hello {name}' — 插入变量值\n- f'{2 + 3}' — 计算表达式\n- f'{value:.2f}' — 格式化数字（保留2位小数）\n- f'{value:>10}' — 右对齐，宽度10\n\nf-string 是最推荐的字符串格式化方式，比 % 格式和 .format() 更简洁易读。",
+          "example": {
+            "code": "name = 'Alice'\nage = 30\npi = 3.14159\n\nprint(f'My name is {name} and I am {age} years old.')\nprint(f'Next year I will be {age + 1}')\nprint(f'Pi is approximately {pi:.2f}')\nprint(f'{\"right\":>10}')",
+            "output": "My name is Alice and I am 30 years old.\nNext year I will be 31\nPi is approximately 3.14\n     right"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义变量 name='Python' 和 version=3.12，使用 f-string 输出 'Python 3.12 is awesome'",
+          "starter_code": "name = 'Python'\nversion = 3.12\n# 使用 f-string 输出\n",
+          "expected_output": "Python 3.12 is awesome",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义 a = 10 和 b = 3，使用 f-string 输出 '10 + 3 = 13'（使用表达式计算）",
+          "starter_code": "a = 10\nb = 3\n# 使用 f-string 输出结果\n",
+          "expected_output": "10 + 3 = 13",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义 price = 19.999，使用 f-string 格式化为保留两位小数输出，如 'Price: 20.00'",
+          "starter_code": "price = 19.999\n# 格式化输出\n",
+          "expected_output": "Price: 20.00",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "strings"
+    },
+    {
+      "id": "lists",
+      "title": "列表（List）",
+      "sections": [
+        {
+          "title": "创建列表",
+          "content": "列表是 Python 中最常用的数据结构，可以存储任意类型、任意数量的元素。\n\n创建方式：\n- 使用方括号：[1, 2, 3]\n- 使用 list()：list('abc') → ['a', 'b', 'c']\n- 空列表：[] 或 list()\n\n列表的特点：\n- 有序：元素有固定顺序\n- 可变：可以随时添加、删除、修改元素\n- 可重复：可以包含相同元素\n- 可嵌套：列表中可以包含列表",
+          "example": {
+            "code": "numbers = [1, 2, 3, 4, 5]\nmixed = [1, 'hello', 3.14, True]\nnested = [[1, 2], [3, 4]]\n\nprint(numbers)\nprint(mixed)\nprint(nested[0])",
+            "output": "[1, 2, 3, 4, 5]\n[1, 'hello', 3.14, True]\n[1, 2]"
+          }
+        },
+        {
+          "title": "访问和修改列表元素",
+          "content": "使用索引访问列表元素（从 0 开始）：\n- list[0] — 第一个元素\n- list[-1] — 最后一个元素\n- list[1:3] — 切片\n\n修改元素：list[0] = new_value",
+          "example": {
+            "code": "fruits = ['apple', 'banana', 'orange']\nprint(fruits[0])\nprint(fruits[-1])\n\nfruits[1] = 'grape'\nprint(fruits)",
+            "output": "apple\norange\n['apple', 'grape', 'orange']"
+          }
+        },
+        {
+          "title": "添加和删除元素",
+          "content": "添加元素：\n- .append(x) — 在末尾添加一个元素\n- .extend(lst) — 在末尾添加多个元素（合并列表）\n- .insert(i, x) — 在位置 i 插入元素\n\n删除元素：\n- .remove(x) — 删除第一个值为 x 的元素\n- .pop() — 删除并返回最后一个元素\n- .pop(i) — 删除并返回位置 i 的元素\n- del list[i] — 删除位置 i 的元素\n- .clear() — 清空列表",
+          "example": {
+            "code": "nums = [1, 2, 3]\nnums.append(4)\nprint(nums)\n\nnums.insert(1, 100)\nprint(nums)\n\nnums.remove(100)\nprint(nums)\n\nlast = nums.pop()\nprint(last)\nprint(nums)",
+            "output": "[1, 2, 3, 4]\n[1, 100, 2, 3, 4]\n[1, 2, 3, 4]\n4\n[1, 2, 3]"
+          }
+        },
+        {
+          "title": "列表的其他操作",
+          "content": "- len(list) — 获取列表长度\n- list.sort() — 原地排序（修改原列表）\n- sorted(list) — 返回排序后的新列表\n- list.reverse() — 反转列表\n- list.index(x) — 查找 x 的位置\n- list.count(x) — 统计 x 出现的次数\n- min(list) / max(list) — 最小值/最大值\n- sum(list) — 求和（仅数字）\n- + 运算符 — 合并两个列表",
+          "example": {
+            "code": "nums = [3, 1, 4, 1, 5, 9]\nprint(len(nums))\nprint(min(nums))\nprint(max(nums))\nprint(sum(nums))\nprint(nums.count(1))\n\nnums.sort()\nprint(nums)",
+            "output": "6\n1\n9\n23\n2\n[1, 1, 3, 4, 5, 9]"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "创建一个包含数字 1, 2, 3 的列表，添加数字 4 和 5，然后打印整个列表",
+          "starter_code": "# 创建列表\n\n# 添加元素\n\n# 打印列表\n",
+          "expected_output": "[1, 2, 3, 4, 5]",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建列表 ['apple', 'banana', 'cherry']，打印第一个和最后一个元素（各占一行）",
+          "starter_code": "fruits = ['apple', 'banana', 'cherry']\n# 打印第一个和最后一个元素\n",
+          "expected_output": "apple\ncherry",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建列表 [5, 2, 8, 1, 9]，对其进行排序后打印",
+          "starter_code": "nums = [5, 2, 8, 1, 9]\n# 排序并打印\n",
+          "expected_output": "[1, 2, 5, 8, 9]",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建列表 [1, 2, 3]，在位置 1 插入 100，然后删除最后一个元素，打印结果",
+          "starter_code": "nums = [1, 2, 3]\n# 插入和删除\n\n# 打印结果\n",
+          "expected_output": "[1, 100, 2]",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建两个列表 [1, 2] 和 [3, 4]，将它们合并为一个列表并打印",
+          "starter_code": "a = [1, 2]\nb = [3, 4]\n# 合并并打印\n",
+          "expected_output": "[1, 2, 3, 4]",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建列表 [10, 20, 30, 20, 40]，统计 20 出现的次数并打印",
+          "starter_code": "nums = [10, 20, 30, 20, 40]\n# 统计 20 出现的次数\n",
+          "expected_output": "2",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "lists"
+    },
+    {
+      "id": "tuples",
+      "title": "元组（Tuple）",
+      "sections": [
+        {
+          "title": "什么是元组？",
+          "content": "元组与列表类似，但一旦创建就不能修改（不可变）。\n\n创建方式：\n- 使用圆括号：(1, 2, 3)\n- 可以省略括号：1, 2, 3\n- 单元素元组：(1,) — 注意逗号不能少\n\n元组的适用场景：\n- 存储不应改变的数据（如坐标、日期）\n- 作为字典的键（列表不能作为键）\n- 函数返回多个值",
+          "example": {
+            "code": "point = (3, 4)\nprint(point[0])\nprint(point[1])\n\nx, y = point\nprint(f'x={x}, y={y}')\n\nsingle = (42,)\nprint(type(single))",
+            "output": "3\n4\nx=3, y=4\n<class 'tuple'>"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "创建一个包含 'red', 'green', 'blue' 的元组，打印它",
+          "starter_code": "# 创建元组\n\n# 打印元组\n",
+          "expected_output": "('red', 'green', 'blue')",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建元组 (10, 20, 30, 40, 50)，使用索引打印第三个元素",
+          "starter_code": "t = (10, 20, 30, 40, 50)\n# 打印第三个元素\n",
+          "expected_output": "30",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建元组 ('Alice', 25, 'Engineer')，使用解包将三个值分别赋给 name, age, job，然后打印 age",
+          "starter_code": "info = ('Alice', 25, 'Engineer')\n# 解包并打印 age\n",
+          "expected_output": "25",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "dictionaries",
+      "title": "字典（Dictionary）",
+      "sections": [
+        {
+          "title": "什么是字典？",
+          "content": "字典存储键值对（key-value pairs），使用 {} 创建。\n\n字典的特点：\n- 键必须是不可变类型（字符串、数字、元组）\n- 键必须唯一\n- Python 3.7+ 字典保持插入顺序\n- 查找速度非常快（基于哈希表）",
+          "example": {
+            "code": "person = {'name': 'Alice', 'age': 30, 'city': 'Beijing'}\nprint(person['name'])\nprint(person.get('age'))\nprint(person.get('phone', 'N/A'))",
+            "output": "Alice\n30\nN/A"
+          }
+        },
+        {
+          "title": "字典操作",
+          "content": "基本操作：\n- 访问：dict['key'] 或 dict.get('key', default)\n- 添加/修改：dict['new_key'] = value\n- 删除：del dict['key'] 或 dict.pop('key')\n- 检查键是否存在：'key' in dict\n\n常用方法：\n- .keys() — 获取所有键\n- .values() — 获取所有值\n- .items() — 获取所有键值对\n- .update(other) — 合并字典\n- .clear() — 清空字典",
+          "example": {
+            "code": "d = {'a': 1, 'b': 2}\nd['c'] = 3\nprint(d)\n\ndel d['a']\nprint(d)\n\nprint(d.keys())\nprint(d.values())\nprint(d.items())",
+            "output": "{'a': 1, 'b': 2, 'c': 3}\n{'b': 2, 'c': 3}\ndict_keys(['b', 'c'])\ndict_values([2, 3])\ndict_items([('b', 2), ('c', 3)])"
+          }
+        },
+        {
+          "title": "遍历字典",
+          "content": "可以使用 for 循环遍历字典：\n- for key in dict — 遍历键\n- for key, value in dict.items() — 遍历键值对",
+          "example": {
+            "code": "scores = {'math': 90, 'english': 85, 'science': 92}\n\nfor subject, score in scores.items():\n    print(f'{subject}: {score}')",
+            "output": "math: 90\nenglish: 85\nscience: 92"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "创建一个字典，包含键值对 'language': 'Python' 和 'version': 3.12，然后打印 language 对应的值",
+          "starter_code": "# 创建字典\n\n# 打印 language 的值\n",
+          "expected_output": "Python",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建字典 {'name': 'Tom', 'age': 20}，添加键值对 'city': 'Shanghai'，然后打印整个字典",
+          "starter_code": "person = {'name': 'Tom', 'age': 20}\n# 添加 city\n\n# 打印字典\n",
+          "expected_output": "{'name': 'Tom', 'age': 20, 'city': 'Shanghai'}",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建字典 {'a': 1, 'b': 2, 'c': 3}，使用 for 循环打印所有键值对，格式为 'key: value'（每行一个）",
+          "starter_code": "d = {'a': 1, 'b': 2, 'c': 3}\n# 遍历打印\n",
+          "expected_output": "a: 1\nb: 2\nc: 3",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建字典 {'x': 10, 'y': 20}，使用 get 方法获取 'z' 的值，如果不存在则返回 0",
+          "starter_code": "d = {'x': 10, 'y': 20}\n# 使用 get 获取 'z'\n",
+          "expected_output": "0",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "sets",
+      "title": "集合（Set）",
+      "sections": [
+        {
+          "title": "什么是集合？",
+          "content": "集合是无序、不重复的元素集合。使用 {} 或 set() 创建。\n\n注意：空集合必须用 set() 创建，因为 {} 创建的是空字典。\n\n集合的特点：\n- 自动去重\n- 无序（没有索引）\n- 支持数学集合运算（并集、交集、差集）",
+          "example": {
+            "code": "s = {1, 2, 3, 3, 4, 5}\nprint(s)\n\na = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a | b)  # 并集\nprint(a & b)  # 交集\nprint(a - b)  # 差集",
+            "output": "{1, 2, 3, 4, 5}\n{1, 2, 3, 4, 5, 6}\n{3, 4}\n{1, 2}"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "创建集合 {1, 2, 2, 3, 3, 3, 4}，打印它（观察去重效果）",
+          "starter_code": "# 创建集合并打印\n",
+          "expected_contains": ["{", "1", "2", "3", "4", "}"],
+          "validation_type": "contains"
+        },
+        {
+          "task": "创建两个集合 a = {1, 2, 3} 和 b = {2, 3, 4}，打印它们的交集",
+          "starter_code": "a = {1, 2, 3}\nb = {2, 3, 4}\n# 打印交集\n",
+          "expected_contains": ["{", "2", "3", "}"],
+          "validation_type": "contains"
+        },
+        {
+          "task": "使用集合对列表 [1, 2, 2, 3, 3, 3] 去重，然后转换回列表并打印",
+          "starter_code": "nums = [1, 2, 2, 3, 3, 3]\n# 去重并转回列表\n",
+          "expected_contains": ["[", "1", "2", "3", "]"],
+          "validation_type": "contains"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "if-statements",
+      "title": "条件语句（if/elif/else）",
+      "sections": [
+        {
+          "title": "if 语句",
+          "content": "条件语句让程序可以根据不同情况执行不同的代码。\n\n基本语法：\n\nif 条件:\n    执行代码\n\n注意：\n- 条件后面必须有冒号 :\n- 代码块必须缩进（通常 4 个空格）\n- 非零数字、非空字符串、非空列表等被视为 True\n- 0、空字符串 ''、空列表 []、None 被视为 False",
+          "example": {
+            "code": "age = 20\nif age >= 18:\n    print('成年人')\n\nname = ''\nif not name:\n    print('名字不能为空')",
+            "output": "成年人\n名字不能为空"
+          }
+        },
+        {
+          "title": "if/else 语句",
+          "content": "if/else 用于二选一的情况：\n\nif 条件:\n    条件为真时执行\nelse:\n    条件为假时执行",
+          "example": {
+            "code": "score = 75\nif score >= 60:\n    print('及格')\nelse:\n    print('不及格')",
+            "output": "及格"
+          }
+        },
+        {
+          "title": "if/elif/else 语句",
+          "content": "当有多个条件需要判断时，使用 if/elif/else：\n\nif 条件1:\n    代码1\nelif 条件2:\n    代码2\nelif 条件3:\n    代码3\nelse:\n    以上都不满足时执行\n\nelif 是 else if 的缩写，可以有多个 elif。",
+          "example": {
+            "code": "score = 85\nif score >= 90:\n    print('优秀')\nelif score >= 80:\n    print('良好')\nelif score >= 60:\n    print('及格')\nelse:\n    print('不及格')",
+            "output": "良好"
+          }
+        },
+        {
+          "title": "逻辑运算符",
+          "content": "可以使用逻辑运算符组合多个条件：\n- and：两个条件都为 True 时结果为 True\n- or：任一条件为 True 时结果为 True\n- not：取反\n\n三元表达式：value_if_true if condition else value_if_false",
+          "example": {
+            "code": "age = 25\nhas_id = True\nif age >= 18 and has_id:\n    print('可以进入')\n\nx = 10\nresult = 'even' if x % 2 == 0 else 'odd'\nprint(result)",
+            "output": "可以进入\neven"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义变量 score = 85，如果 score >= 90 打印 '优秀'，如果 score >= 60 打印 '及格'，否则打印 '不及格'",
+          "starter_code": "score = 85\n# 编写条件语句\n",
+          "expected_output": "及格",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义变量 num = 7，判断它是奇数还是偶数，打印 '奇数' 或 '偶数'",
+          "starter_code": "num = 7\n# 判断奇偶\n",
+          "expected_output": "奇数",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义变量 temperature = 35，如果 temperature > 35 打印 '高温'，如果 temperature > 25 打印 '温暖'，如果 temperature > 15 打印 '凉爽'，否则打印 '寒冷'",
+          "starter_code": "temperature = 35\n# 编写多条件判断\n",
+          "expected_output": "温暖",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义变量 x = 10，使用三元表达式判断正负，打印 'positive' 或 'negative'",
+          "starter_code": "x = 10\n# 使用三元表达式\n",
+          "expected_output": "positive",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义变量 age = 20 和 has_ticket = True，如果 age >= 18 且 has_ticket 为 True 则打印 '允许入场'，否则打印 '不允许入场'",
+          "starter_code": "age = 20\nhas_ticket = True\n# 使用 and 组合条件\n",
+          "expected_output": "允许入场",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "for-loops",
+      "title": "for 循环",
+      "sections": [
+        {
+          "title": "for 循环基础",
+          "content": "for 循环用于遍历序列（列表、元组、字符串、字典等）。\n\n基本语法：\n\nfor 变量 in 序列:\n    执行代码\n\n每次循环，变量会被赋值为序列中的下一个元素。",
+          "example": {
+            "code": "for fruit in ['apple', 'banana', 'orange']:\n    print(fruit)\n\nfor char in 'Hi':\n    print(char)",
+            "output": "apple\nbanana\norange\nH\ni"
+          }
+        },
+        {
+          "title": "range() 函数",
+          "content": "range() 生成数字序列，常用于 for 循环：\n- range(n) — 0, 1, 2, ..., n-1\n- range(start, end) — start, start+1, ..., end-1\n- range(start, end, step) — 带步长\n\n注意：range 不包含 end 值！",
+          "example": {
+            "code": "for i in range(5):\n    print(i, end=' ')\nprint()\n\nfor i in range(2, 8):\n    print(i, end=' ')\nprint()\n\nfor i in range(0, 10, 2):\n    print(i, end=' ')",
+            "output": "0 1 2 3 4 \n2 3 4 5 6 7 \n0 2 4 6 8 "
+          }
+        },
+        {
+          "title": "enumerate() 和 zip()",
+          "content": "enumerate() 同时获取索引和值：\nfor index, value in enumerate(list):\n\nzip() 同时遍历多个序列：\nfor a, b in zip(list1, list2):",
+          "example": {
+            "code": "fruits = ['apple', 'banana', 'orange']\nfor i, fruit in enumerate(fruits):\n    print(f'{i}: {fruit}')\n\nnames = ['Alice', 'Bob']\nages = [25, 30]\nfor name, age in zip(names, ages):\n    print(f'{name} is {age}')",
+            "output": "0: apple\n1: banana\n2: orange\nAlice is 25\nBob is 30"
+          }
+        },
+        {
+          "title": "break 和 continue",
+          "content": "- break — 立即退出整个循环\n- continue — 跳过本次循环，继续下一次\n\n可以在循环中使用这些关键字来控制流程。",
+          "example": {
+            "code": "for i in range(10):\n    if i == 3:\n        continue\n    if i == 7:\n        break\n    print(i, end=' ')",
+            "output": "0 1 2 4 5 6 "
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 for 循环打印数字 1 到 5（每个数字一行）",
+          "starter_code": "# 使用 for 循环打印 1 到 5\n",
+          "expected_output": "1\n2\n3\n4\n5",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 for 循环计算 1 到 100 的和并打印",
+          "starter_code": "# 计算 1 到 100 的和\n",
+          "expected_output": "5050",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 for 循环和 range 打印 10 到 1 的倒数（每行一个）",
+          "starter_code": "# 打印 10 到 1 的倒数\n",
+          "expected_output": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 for 循环遍历列表 ['a', 'b', 'c']，同时打印索引和值，格式为 '0: a'（每行一个）",
+          "starter_code": "items = ['a', 'b', 'c']\n# 使用 enumerate 遍历\n",
+          "expected_output": "0: a\n1: b\n2: c",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 for 循环打印 1 到 20 之间所有偶数（每行一个），使用 continue 跳过奇数",
+          "starter_code": "# 打印 1 到 20 的偶数\n",
+          "expected_output": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "loops"
+    },
+    {
+      "id": "while-loops",
+      "title": "while 循环",
+      "sections": [
+        {
+          "title": "while 循环基础",
+          "content": "while 循环在条件为 True 时重复执行代码块。\n\n基本语法：\n\nwhile 条件:\n    执行代码\n\n注意：\n- 确保循环条件最终变为 False，否则会造成无限循环\n- 在循环体内需要修改影响条件的变量\n- 可以使用 break 提前退出循环\n- 可以使用 continue 跳过本次循环",
+          "example": {
+            "code": "count = 0\nwhile count < 5:\n    print(count)\n    count += 1\n\nprint('Done!')",
+            "output": "0\n1\n2\n3\n4\nDone!"
+          }
+        },
+        {
+          "title": "while 循环的应用场景",
+          "content": "while 循环适合以下场景：\n- 不确定循环次数，只知道结束条件\n- 需要反复等待用户输入\n- 游戏主循环\n- 持续监控某个状态",
+          "example": {
+            "code": "n = 100\ntotal = 0\nwhile n > 0:\n    total += n\n    n -= 1\nprint(total)",
+            "output": "5050"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 while 循环计算 1+2+3+...+10 的和并打印",
+          "starter_code": "# 使用 while 循环计算 1 到 10 的和\n",
+          "expected_output": "55",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 while 循环打印 2 的幂：2, 4, 8, 16, 32（当值超过 32 时停止）",
+          "starter_code": "# 打印 2 的幂\n",
+          "expected_output": "2\n4\n8\n16\n32",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 while 循环计算 10 的阶乘（10! = 10*9*8*...*1）并打印",
+          "starter_code": "# 计算 10 的阶乘\n",
+          "expected_output": "3628800",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "loops"
+    },
+    {
+      "id": "list-comprehensions",
+      "title": "列表推导式",
+      "sections": [
+        {
+          "title": "什么是列表推导式？",
+          "content": "列表推导式是创建列表的简洁方式，一行代码即可完成原来需要多行循环的工作。\n\n基本语法：\n[expression for item in iterable]\n\n带条件的语法：\n[expression for item in iterable if condition]",
+          "example": {
+            "code": "squares = [x**2 for x in range(6)]\nprint(squares)\n\nevens = [x for x in range(10) if x % 2 == 0]\nprint(evens)\n\nwords = ['hello', 'world', 'python']\nupper_words = [w.upper() for w in words]\nprint(upper_words)",
+            "output": "[0, 1, 4, 9, 25]\n[0, 2, 4, 6, 8]\n['HELLO', 'WORLD', 'PYTHON']"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用列表推导式创建 1 到 10 的平方的列表并打印",
+          "starter_code": "# 使用列表推导式创建平方列表\n",
+          "expected_output": "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用列表推导式从 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 中筛选出所有奇数并打印",
+          "starter_code": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# 筛选奇数\n",
+          "expected_output": "[1, 3, 5, 7, 9]",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用列表推导式将 ['hello', 'world'] 中每个字符串的长度组成的列表打印",
+          "starter_code": "words = ['hello', 'world']\n# 获取每个单词的长度\n",
+          "expected_output": "[5, 5]",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "lists"
+    },
+    {
+      "id": "functions",
+      "title": "函数定义与调用",
+      "sections": [
+        {
+          "title": "什么是函数？",
+          "content": "函数是可重复使用的代码块，用于执行特定任务。\n\n使用函数的优势：\n- 代码复用：避免重复编写相同代码\n- 模块化：将复杂问题分解为小问题\n- 可维护：修改一处，全局生效\n- 可读性：函数名即文档\n\n定义函数使用 def 关键字：\n\ndef 函数名(参数):\n    函数体\n    return 返回值",
+          "example": {
+            "code": "def greet(name):\n    return f'Hello, {name}!'\n\nprint(greet('World'))\nprint(greet('Python'))",
+            "output": "Hello, World!\nHello, Python!"
+          }
+        },
+        {
+          "title": "返回值",
+          "content": "函数使用 return 语句返回值：\n- 可以返回任意类型的值\n- 可以返回多个值（实际上是返回元组）\n- 没有 return 或 return 不带值时，返回 None\n- return 会立即结束函数执行",
+          "example": {
+            "code": "def add(a, b):\n    return a + b\n\nprint(add(3, 5))\n\ndef min_max(numbers):\n    return min(numbers), max(numbers)\n\nlo, hi = min_max([3, 1, 4, 1, 5])\nprint(lo, hi)",
+            "output": "8\n1 5"
+          }
+        },
+        {
+          "title": "位置参数（Positional Arguments）",
+          "content": "位置参数是最常见的参数类型，调用时按照定义的顺序传递：\n\ndef func(a, b, c):\n    pass\n\nfunc(1, 2, 3)  # a=1, b=2, c=3\n\n位置参数的数量必须匹配，多一个少一个都会报错。",
+          "example": {
+            "code": "def introduce(name, age, city):\n    print(f'{name}, {age}岁, 来自{city}')\n\nintroduce('Alice', 25, 'Beijing')\nintroduce('Bob', 30, 'Shanghai')",
+            "output": "Alice, 25岁, 来自Beijing\nBob, 30岁, 来自Shanghai"
+          }
+        },
+        {
+          "title": "关键字参数（Keyword Arguments）",
+          "content": "关键字参数在调用时使用 参数名=值 的形式传递：\n\nfunc(a=1, b=2, c=3)\n\n关键字参数的优势：\n- 不依赖顺序：func(c=3, a=1, b=2) 也正确\n- 代码更清晰：一眼看出每个参数的含义\n- 可以跳过有默认值的参数\n\n位置参数和关键字参数可以混用，但位置参数必须在关键字参数之前。",
+          "example": {
+            "code": "def create_user(name, age, city='Unknown'):\n    print(f'{name}, {age}岁, {city}')\n\ncreate_user('Alice', 25)\ncreate_user(age=30, name='Bob')\ncreate_user('Charlie', city='Beijing', age=28)",
+            "output": "Alice, 25岁, Unknown\nBob, 30岁, Unknown\nCharlie, 28岁, Beijing"
+          }
+        },
+        {
+          "title": "默认参数",
+          "content": "可以为参数设置默认值，调用时如果不传该参数则使用默认值：\n\ndef func(a, b=10):\n    pass\n\nfunc(5)      # b 使用默认值 10\nfunc(5, 20)  # b 使用传入值 20\n\n注意：默认参数必须是参数列表最后的参数。",
+          "example": {
+            "code": "def power(base, exp=2):\n    return base ** exp\n\nprint(power(3))\nprint(power(3, 3))\nprint(power(2, 10))",
+            "output": "9\n27\n1024"
+          }
+        },
+        {
+          "title": "*args 和 **kwargs",
+          "content": "当不确定参数数量时，使用可变参数：\n\n*args — 接收任意数量的位置参数，打包为元组\n**kwargs — 接收任意数量的关键字参数，打包为字典\n\ndef func(*args, **kwargs):\n    pass\n\nfunc(1, 2, 3, name='Alice', age=25)\n# args = (1, 2, 3)\n# kwargs = {'name': 'Alice', 'age': 25}",
+          "example": {
+            "code": "def total(*args):\n    return sum(args)\n\nprint(total(1, 2, 3))\nprint(total(10, 20, 30, 40))\n\ndef info(**kwargs):\n    for key, value in kwargs.items():\n        print(f'{key}: {value}')\n\ninfo(name='Alice', age=25, city='Beijing')",
+            "output": "6\n100\nname: Alice\nage: 25\ncity: Beijing"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个函数 add(a, b)，返回两个数的和。调用 add(3, 5) 并打印结果",
+          "starter_code": "# 定义 add 函数\n\n# 调用并打印结果\n",
+          "expected_output": "8",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 is_even(n)，如果 n 是偶数返回 True，否则返回 False。打印 is_even(4) 和 is_even(7) 的结果",
+          "starter_code": "# 定义 is_even 函数\n\n# 测试\n",
+          "expected_output": "True\nFalse",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 greet(name, greeting='Hello')，返回 f'{greeting}, {name}!'。调用 greet('World') 和 greet('Python', 'Hi') 并分别打印",
+          "starter_code": "# 定义 greet 函数\n\n# 调用并打印\n",
+          "expected_output": "Hello, World!\nHi, Python!",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 sum_all(*args)，返回所有参数的和。调用 sum_all(1, 2, 3, 4, 5) 并打印",
+          "starter_code": "# 定义 sum_all 函数\n\n# 调用并打印\n",
+          "expected_output": "15",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 print_info(**kwargs)，打印所有键值对，格式为 'key: value'（每行一个）。调用 print_info(name='Tom', age=20, city='Beijing')",
+          "starter_code": "# 定义 print_info 函数\n\n# 调用\n",
+          "expected_output": "name: Tom\nage: 20\ncity: Beijing",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 fibonacci(n)，返回前 n 个斐波那契数构成的列表。调用 fibonacci(8) 并打印",
+          "starter_code": "# 定义 fibonacci 函数\n\n# 调用并打印\n",
+          "expected_output": "[0, 1, 1, 2, 3, 5, 8, 13]",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "functions"
+    },
+    {
+      "id": "lambda",
+      "title": "Lambda 函数",
+      "sections": [
+        {
+          "title": "什么是 Lambda 函数？",
+          "content": "Lambda 是匿名函数，适合简单的单表达式函数。\n\n语法：lambda 参数: 表达式\n\nLambda 函数的特点：\n- 没有名字（匿名）\n- 只能有一个表达式\n- 自动返回表达式的结果\n- 通常作为参数传递给其他函数\n\nLambda 常用于 sorted(), filter(), map() 等函数的 key 参数。",
+          "example": {
+            "code": "square = lambda x: x ** 2\nprint(square(5))\n\nadd = lambda a, b: a + b\nprint(add(3, 4))\n\npairs = [(1, 'one'), (3, 'three'), (2, 'two')]\npairs.sort(key=lambda pair: pair[1])\nprint(pairs)",
+            "output": "25\n7\n[(1, 'one'), (3, 'three'), (2, 'two')]"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 lambda 创建一个函数 multiply，接受两个参数并返回它们的乘积。打印 multiply(6, 7) 的结果",
+          "starter_code": "# 创建 lambda 函数\n\n# 打印结果\n",
+          "expected_output": "42",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 sorted() 和 lambda 按字符串长度对列表 ['banana', 'apple', 'cherry', 'fig'] 排序并打印",
+          "starter_code": "fruits = ['banana', 'apple', 'cherry', 'fig']\n# 按长度排序\n",
+          "expected_output": "['fig', 'apple', 'banana', 'cherry']",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 lambda 和 map 将列表 [1, 2, 3, 4, 5] 中每个元素乘以 3，打印结果列表",
+          "starter_code": "nums = [1, 2, 3, 4, 5]\n# 使用 map 和 lambda\n",
+          "expected_output": "[3, 6, 9, 12, 15]",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "functions"
+    },
+    {
+      "id": "map-filter",
+      "title": "map 和 filter 函数",
+      "sections": [
+        {
+          "title": "map() 函数",
+          "content": "map() 对序列中的每个元素应用指定函数，返回一个迭代器。\n\n语法：map(function, iterable)\n\n需要将结果转换为列表才能查看：list(map(...))",
+          "example": {
+            "code": "nums = [1, 2, 3, 4, 5]\ndoubled = list(map(lambda x: x * 2, nums))\nprint(doubled)\n\nwords = ['hello', 'world']\nupper = list(map(str.upper, words))\nprint(upper)",
+            "output": "[2, 4, 6, 8, 10]\n['HELLO', 'WORLD']"
+          }
+        },
+        {
+          "title": "filter() 函数",
+          "content": "filter() 过滤序列中满足条件的元素。\n\n语法：filter(function, iterable)\n\n函数返回 True 的元素被保留，返回 False 的被过滤掉。",
+          "example": {
+            "code": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nevens = list(filter(lambda x: x % 2 == 0, nums))\nprint(evens)\n\nwords = ['apple', 'hi', 'python', 'ok', 'world']\nlong_words = list(filter(lambda w: len(w) > 3, words))\nprint(long_words)",
+            "output": "[2, 4, 6, 8, 10]\n['apple', 'python', 'world']"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 filter 和 lambda 从列表 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 中筛选出所有能被 3 整除的数并打印",
+          "starter_code": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# 使用 filter 筛选能被 3 整除的数\n",
+          "expected_output": "[3, 6, 9]",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 map 和 lambda 将列表 [-1, -2, -3, -4] 中每个元素转换为绝对值并打印",
+          "starter_code": "nums = [-1, -2, -3, -4]\n# 使用 map 转换\n",
+          "expected_output": "[1, 2, 3, 4]",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 filter 和 lambda 从列表 ['apple', '', 'banana', '', 'cherry'] 中过滤掉空字符串并打印",
+          "starter_code": "words = ['apple', '', 'banana', '', 'cherry']\n# 过滤空字符串\n",
+          "expected_output": "['apple', 'banana', 'cherry']",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "functions"
+    },
+    {
+      "id": "classes-basics",
+      "title": "类与对象（基础）",
+      "sections": [
+        {
+          "title": "什么是类和对象？",
+          "content": "类（Class）是创建对象的蓝图或模板。对象（Object）是类的实例。\n\n类比：\n- 类 = 建筑图纸\n- 对象 = 根据图纸建造的房子\n\n使用 class 关键字定义类：\n\nclass 类名:\n    def __init__(self, 参数):\n        self.属性 = 参数\n    \n    def 方法名(self):\n        方法体",
+          "example": {
+            "code": "class Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    \n    def speak(self):\n        return 'Woof!'\n\nbuddy = Dog('Buddy', 3)\nprint(buddy.name)\nprint(buddy.age)\nprint(buddy.speak())",
+            "output": "Buddy\n3\nWoof!"
+          }
+        },
+        {
+          "title": "__init__ 方法和 self",
+          "content": "__init__ 是构造方法（初始化方法）：\n- 创建对象时自动调用\n- 用于设置对象的初始属性\n- 第一个参数必须是 self\n\nself 的含义：\n- self 指向实例本身\n- 通过 self.属性 访问实例属性\n- 通过 self.方法() 调用实例方法\n- self 不是关键字，但是约定俗成的名称",
+          "example": {
+            "code": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    \n    def introduce(self):\n        return f'我是{self.name}，今年{self.age}岁'\n\np1 = Person('Alice', 25)\np2 = Person('Bob', 30)\nprint(p1.introduce())\nprint(p2.introduce())",
+            "output": "我是Alice，今年25岁\n我是Bob，今年30岁"
+          }
+        },
+        {
+          "title": "类属性 vs 实例属性",
+          "content": "实例属性：每个对象独有的，在 __init__ 中定义（使用 self）\n类属性：所有对象共享的，在类中直接定义（不使用 self）",
+          "example": {
+            "code": "class Dog:\n    species = 'Canis familiaris'  # 类属性\n    \n    def __init__(self, name):\n        self.name = name  # 实例属性\n\nd1 = Dog('Buddy')\nd2 = Dog('Max')\nprint(d1.name, d1.species)\nprint(d2.name, d2.species)\nprint(Dog.species)  # 通过类访问",
+            "output": "Buddy Canis familiaris\nMax Canis familiaris\nCanis familiaris"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个 Cat 类，有 name 和 color 属性，以及一个 meow() 方法返回 'Meow!'。创建一个名为 'Mimi'、颜色为 'white' 的猫，打印它的名字和叫声",
+          "starter_code": "# 定义 Cat 类\n\n\n# 创建实例并打印\n",
+          "expected_output": "Mimi\nMeow!",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Rectangle 类，有 width 和 height 属性，以及一个 area() 方法返回面积。创建一个 4x5 的矩形并打印其面积",
+          "starter_code": "# 定义 Rectangle 类\n\n\n# 创建实例并打印面积\n",
+          "expected_output": "20",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Student 类，有 name 和 scores（列表）属性，以及一个 average() 方法返回平均分。创建学生 'Tom'，成绩为 [85, 90, 78]，打印平均分",
+          "starter_code": "# 定义 Student 类\n\n\n# 创建实例并打印平均分\n",
+          "expected_output": "84.33333333333333",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Counter 类，有一个类属性 count 初始为 0，每次创建实例时 count 加 1。创建 3 个实例后，打印 Counter.count",
+          "starter_code": "# 定义 Counter 类\n\n\n# 创建 3 个实例并打印类属性\n",
+          "expected_output": "3",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "classes"
+    },
+    {
+      "id": "class-methods",
+      "title": "类方法进阶",
+      "sections": [
+        {
+          "title": "实例方法、类方法、静态方法",
+          "content": "Python 类中有三种方法：\n\n1. 实例方法：第一个参数是 self，可以访问实例属性和类属性\n2. 类方法：使用 @classmethod 装饰器，第一个参数是 cls，可以访问类属性\n3. 静态方法：使用 @staticmethod 装饰器，不需要 self 或 cls，不能访问类或实例属性\n\n类方法常用于替代构造方法（工厂方法）。",
+          "example": {
+            "code": "class MyClass:\n    class_var = 'class value'\n    \n    def __init__(self, value):\n        self.value = value\n    \n    def instance_method(self):\n        return f'Instance: {self.value}, Class: {self.class_var}'\n    \n    @classmethod\n    def class_method(cls):\n        return f'Class: {cls.class_var}'\n    \n    @staticmethod\n    def static_method():\n        return 'Static method'\n\nobj = MyClass('hello')\nprint(obj.instance_method())\nprint(MyClass.class_method())\nprint(MyClass.static_method())",
+            "output": "Instance: hello, Class: class value\nClass: class value\nStatic method"
+          }
+        },
+        {
+          "title": "@property 装饰器",
+          "content": "@property 让方法可以像属性一样访问，无需加括号调用。\n\n常用于：\n- 计算属性（值由其他属性计算得出）\n- 属性验证（配合 setter）\n- 只读属性",
+          "example": {
+            "code": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n    \n    @property\n    def area(self):\n        return 3.14159 * self.radius ** 2\n    \n    @property\n    def diameter(self):\n        return self.radius * 2\n\nc = Circle(5)\nprint(c.area)\nprint(c.diameter)",
+            "output": "78.53975\n10"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个 Rectangle 类，有 width 和 height 属性，使用 @property 创建 area 属性返回面积。创建一个 4x5 的矩形并打印其面积",
+          "starter_code": "# 定义 Rectangle 类\n\n\n# 创建实例并打印面积\n",
+          "expected_output": "20",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Person 类，有 name 和 birth_year 属性，使用 @property 创建 age 属性（用 2024 减去出生年份）。创建 Person('Alice', 1990) 并打印她的年龄",
+          "starter_code": "# 定义 Person 类\n\n\n# 创建实例并打印年龄\n",
+          "expected_output": "34",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 MathUtils 类，包含静态方法 add(a, b) 和 multiply(a, b)。调用 MathUtils.add(3, 5) 和 MathUtils.multiply(4, 6) 并打印结果",
+          "starter_code": "# 定义 MathUtils 类\n\n\n# 调用静态方法\n",
+          "expected_output": "8\n24",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "classes"
+    },
+    {
+      "id": "inheritance",
+      "title": "继承",
+      "sections": [
+        {
+          "title": "什么是继承？",
+          "content": "继承允许一个类（子类）获取另一个类（父类/基类）的属性和方法。\n\n优势：\n- 代码复用：子类自动拥有父类的内容\n- 扩展：子类可以添加新方法\n- 重写：子类可以修改父类的方法\n\n语法：class 子类(父类):",
+          "example": {
+            "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    \n    def speak(self):\n        return '...'\n\nclass Dog(Animal):\n    def speak(self):\n        return f'{self.name} says Woof!'\n\nclass Cat(Animal):\n    def speak(self):\n        return f'{self.name} says Meow!'\n\ndog = Dog('Buddy')\ncat = Cat('Whiskers')\nprint(dog.speak())\nprint(cat.speak())",
+            "output": "Buddy says Woof!\nWhiskers says Meow!"
+          }
+        },
+        {
+          "title": "super() 函数",
+          "content": "super() 用于调用父类的方法，常用于：\n- 在子类 __init__ 中调用父类 __init__\n- 在重写的方法中调用父类方法并添加额外功能",
+          "example": {
+            "code": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\nclass Manager(Employee):\n    def __init__(self, name, salary, department):\n        super().__init__(name, salary)\n        self.department = department\n    \n    def info(self):\n        return f'{self.name}, {self.department}, ${self.salary}'\n\nm = Manager('Alice', 80000, 'Engineering')\nprint(m.info())",
+            "output": "Alice, Engineering, $80000"
+          }
+        },
+        {
+          "title": "isinstance() 和 issubclass()",
+          "content": "- isinstance(obj, class) — 检查对象是否是某类的实例\n- issubclass(child, parent) — 检查一个类是否是另一个类的子类",
+          "example": {
+            "code": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\ndog = Dog()\nprint(isinstance(dog, Dog))\nprint(isinstance(dog, Animal))\nprint(issubclass(Dog, Animal))\nprint(issubclass(Animal, Dog))",
+            "output": "True\nTrue\nTrue\nFalse"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个 Shape 基类（有 area() 方法返回 0），创建 Circle 类继承 Shape，重写 area() 方法返回 π*r²。创建一个半径为 3 的圆，打印面积（使用 3.14159 作为 π）",
+          "starter_code": "# 定义 Shape 和 Circle 类\n\n\n# 创建实例并打印面积\n",
+          "expected_output": "28.27431",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Vehicle 类（有 brand 属性，info() 方法返回品牌名），创建 Car 类继承 Vehicle（添加 model 属性，重写 info() 返回 'brand model'）。创建 Car('Toyota', 'Camry') 并打印 info()",
+          "starter_code": "# 定义 Vehicle 和 Car 类\n\n\n# 创建实例并打印\n",
+          "expected_output": "Toyota Camry",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义 Animal 类和 Dog(Animal)、Cat(Animal) 类。创建实例后，用 isinstance 检查 dog 是否是 Animal 的实例，打印结果",
+          "starter_code": "# 定义类\n\n\n# 检查并打印\n",
+          "expected_output": "True",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "classes"
+    },
+    {
+      "id": "magic-methods",
+      "title": "魔术方法（Magic Methods）",
+      "sections": [
+        {
+          "title": "什么是魔术方法？",
+          "content": "魔术方法是以双下划线开头和结尾的特殊方法（也叫 dunder 方法），用于定义类的特殊行为。\n\n常用魔术方法：\n- __init__ — 构造方法\n- __str__ — 对象的字符串表示（print 时调用）\n- __repr__ — 对象的官方表示（调试时）\n- __len__ — len() 调用时\n- __getitem__ — 使用 [] 访问时\n- __setitem__ — 使用 [] 赋值时\n- __eq__ — == 比较时\n- __lt__ — < 比较时\n- __add__ — + 运算时\n- __sub__ — - 运算时\n- __iter__ — 迭代时\n- __contains__ — in 运算时",
+          "example": {
+            "code": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    \n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n    \n    def __str__(self):\n        return f'Vector({self.x}, {self.y})'\n    \n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\nv1 = Vector(1, 2)\nv2 = Vector(3, 4)\nprint(v1 + v2)\nprint(v1 == Vector(1, 2))",
+            "output": "Vector(4, 6)\nTrue"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个 Person 类，有 name 和 age 属性，实现 __str__ 方法返回 'Person(name, age)' 格式。创建 Person('Alice', 30) 并打印",
+          "starter_code": "# 定义 Person 类\n\n\n# 创建实例并打印\n",
+          "expected_output": "Person(Alice, 30)",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 MyList 类，内部维护一个列表，实现 __len__ 方法返回列表长度，实现 __getitem__ 方法支持索引访问。创建 MyList([10, 20, 30])，打印 len 和 [1]",
+          "starter_code": "# 定义 MyList 类\n\n\n# 测试\n",
+          "expected_output": "3\n20",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Money 类，有 amount 属性，实现 __add__ 方法让两个 Money 对象可以相加（金额相加）。创建 Money(100) + Money(50)，打印结果的 amount",
+          "starter_code": "# 定义 Money 类\n\n\n# 测试相加\n",
+          "expected_output": "150",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "classes"
+    },
+    {
+      "id": "decorators",
+      "title": "装饰器",
+      "sections": [
+        {
+          "title": "什么是装饰器？",
+          "content": "装饰器是修改或增强函数行为的强大工具。\n\n本质上，装饰器是一个接受函数作为参数并返回新函数的函数。\n\n使用 @decorator_name 语法应用装饰器，它等价于：\nfunc = decorator_name(func)",
+          "example": {
+            "code": "def uppercase(func):\n    def wrapper():\n        result = func()\n        return result.upper()\n    return wrapper\n\n@uppercase\ndef greet():\n    return 'hello world'\n\nprint(greet())",
+            "output": "HELLO WORLD"
+          }
+        },
+        {
+          "title": "带参数的装饰器",
+          "content": "装饰器可以接受参数，需要三层嵌套：\n\ndef decorator(arg):\n    def inner_decorator(func):\n        def wrapper(*args, **kwargs):\n            # 使用 arg\n            return func(*args, **kwargs)\n        return wrapper\n    return inner_decorator",
+          "example": {
+            "code": "def repeat(n):\n    def decorator(func):\n        def wrapper(*args, **kwargs):\n            for _ in range(n):\n                result = func(*args, **kwargs)\n            return result\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef say(msg):\n    print(msg)\n\nsay('Hi!')",
+            "output": "Hi!\nHi!\nHi!"
+          }
+        },
+        {
+          "title": "多个装饰器",
+          "content": "一个函数可以被多个装饰器装饰，执行顺序是从下到上（从里到外）。",
+          "example": {
+            "code": "def star(func):\n    def wrapper(*args):\n        print('*' * 10)\n        func(*args)\n        print('*' * 10)\n    return wrapper\n\ndef hash(func):\n    def wrapper(*args):\n        print('#' * 10)\n        func(*args)\n        print('#' * 10)\n    return wrapper\n\n@star\n@hash\ndef show(msg):\n    print(msg)\n\nshow('Hello')",
+            "output": "**********\n##########\nHello\n##########\n**********"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "编写一个装饰器 @repeat，让被装饰的函数执行 3 次。用它装饰一个打印 'Hi' 的函数，然后调用该函数",
+          "starter_code": "# 定义 repeat 装饰器\n\n\n# 使用装饰器并调用\n",
+          "expected_output": "Hi\nHi\nHi",
+          "validation_type": "output"
+        },
+        {
+          "task": "编写一个装饰器 @timer，计算并打印函数执行时间。用它装饰一个计算 1 到 100000 求和的函数，调用后打印求和结果",
+          "starter_code": "import time\n\n# 定义 timer 装饰器\n\n\n# 使用装饰器\n",
+          "expected_contains": ["@timer", "def timer"],
+          "validation_type": "contains"
+        },
+        {
+          "task": "编写一个装饰器 @log，在函数执行前打印 'Calling {函数名}'。用它装饰一个返回 a+b 的 add 函数，调用 add(3, 5) 并打印结果",
+          "starter_code": "# 定义 log 装饰器\n\n\n# 使用并调用\n",
+          "expected_contains": ["@log", "Calling add"],
+          "validation_type": "contains"
+        }
+      ],
+      "topic": "decorators"
+    },
+    {
+      "id": "generators",
+      "title": "生成器",
+      "sections": [
+        {
+          "title": "什么是生成器？",
+          "content": "生成器是一种特殊的迭代器，使用 yield 关键字返回值。\n\n与普通函数的区别：\n- 普通函数：return 返回值后函数结束\n- 生成器函数：yield 返回值后函数暂停，下次从暂停处继续\n\n优势：\n- 惰性求值：不一次性生成所有数据，节省内存\n- 适合处理大数据流或无限序列",
+          "example": {
+            "code": "def count_up_to(n):\n    count = 1\n    while count <= n:\n        yield count\n        count += 1\n\nfor num in count_up_to(5):\n    print(num)",
+            "output": "1\n2\n3\n4\n5"
+          }
+        },
+        {
+          "title": "生成器表达式",
+          "content": "类似于列表推导式，但使用圆括号，返回生成器：\n(expr for item in iterable)\n\n与列表推导式相比，生成器表达式更节省内存。",
+          "example": {
+            "code": "gen = (x**2 for x in range(5))\nfor val in gen:\n    print(val)\n\nprint(sum(x for x in range(100)))",
+            "output": "0\n1\n4\n9\n16\n4950"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "编写一个生成器函数 even_numbers(n)，生成前 n 个偶数（从 2 开始）。使用它生成前 5 个偶数并逐行打印",
+          "starter_code": "# 定义 even_numbers 生成器\n\n\n# 使用生成器打印前 5 个偶数\n",
+          "expected_output": "2\n4\n6\n8\n10",
+          "validation_type": "output"
+        },
+        {
+          "task": "编写一个生成器函数 fibonacci()，无限生成斐波那契数。使用它打印前 8 个斐波那契数（从 0, 1 开始）",
+          "starter_code": "# 定义 fibonacci 生成器\n\n\n# 打印前 8 个\n",
+          "expected_output": "0\n1\n1\n2\n3\n5\n8\n13",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用生成器表达式计算 1 到 100 的平方和并打印",
+          "starter_code": "# 使用生成器表达式\n",
+          "expected_output": "338350",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "generators"
+    },
+    {
+      "id": "context-managers",
+      "title": "上下文管理器",
+      "sections": [
+        {
+          "title": "什么是上下文管理器？",
+          "content": "上下文管理器用于管理资源，确保资源在使用后被正确清理。\n\n最常见的用法是 with 语句打开文件：\nwith open('file.txt') as f:\n    content = f.read()\n\nwith 语句确保文件在使用后自动关闭，即使发生异常也是如此。",
+          "example": {
+            "code": "with open('test.txt', 'w') as f:\n    f.write('Hello, File!')\n\nwith open('test.txt', 'r') as f:\n    print(f.read())",
+            "output": "Hello, File!"
+          }
+        },
+        {
+          "title": "自定义上下文管理器",
+          "content": "可以通过实现 __enter__ 和 __exit__ 方法创建自定义上下文管理器：\n- __enter__：进入上下文时调用，返回值赋给 as 后的变量\n- __exit__：退出上下文时调用，负责清理资源",
+          "example": {
+            "code": "class Timer:\n    def __enter__(self):\n        import time\n        self.start = time.time()\n        return self\n    \n    def __exit__(self, *args):\n        import time\n        self.end = time.time()\n        print(f'Elapsed: {self.end - self.start:.4f}s')\n\nwith Timer():\n    total = sum(range(100000))\nprint(f'Sum: {total}')",
+            "output": "Elapsed: 0.XXXXs\nSum: 4999950000"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 with open() 创建一个文件 'test.txt'，写入 'Hello, File!'，然后读取并打印文件内容",
+          "starter_code": "# 写入文件\n\n# 读取并打印\n",
+          "expected_contains": ["Hello, File!"],
+          "validation_type": "contains"
+        },
+        {
+          "task": "定义一个 ChangeDir 上下文管理器类，进入时切换到指定目录，退出时恢复原目录。使用 os.getcwd() 打印进入前后的目录",
+          "starter_code": "import os\n\n# 定义 ChangeDir 类\n\n\n# 测试\n",
+          "expected_contains": ["class ChangeDir", "__enter__", "__exit__"],
+          "validation_type": "contains"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "error-handling",
+      "title": "异常处理",
+      "sections": [
+        {
+          "title": "什么是异常？",
+          "content": "异常是程序运行时发生的错误。如果不处理，程序会崩溃。\n\n常见异常类型：\n- SyntaxError — 语法错误\n- NameError — 变量未定义\n- TypeError — 类型错误\n- ValueError — 值错误\n- IndexError — 索引越界\n- KeyError — 字典键不存在\n- FileNotFoundError — 文件不存在\n- ZeroDivisionError — 除以零",
+          "example": {
+            "code": "try:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    print('Cannot divide by zero!')\nfinally:\n    print('Done')",
+            "output": "Cannot divide by zero!\nDone"
+          }
+        },
+        {
+          "title": "try/except/else/finally",
+          "content": "完整的异常处理结构：\n\ntry:\n    可能出错的代码\nexcept 异常类型:\n    处理异常\nelse:\n    没有异常时执行\nfinally:\n    无论是否异常都执行\n\n可以捕获多个异常：\nexcept (TypeError, ValueError):\nexcept Exception as e:",
+          "example": {
+            "code": "try:\n    num = int('42')\nexcept ValueError:\n    print('Invalid number')\nelse:\n    print(f'Got: {num}')\nfinally:\n    print('Cleanup')",
+            "output": "Got: 42\nCleanup"
+          }
+        },
+        {
+          "title": "抛出异常",
+          "content": "使用 raise 主动抛出异常：\nraise ValueError('错误信息')\n\n也可以自定义异常类，继承 Exception。",
+          "example": {
+            "code": "def set_age(age):\n    if age < 0:\n        raise ValueError('Age cannot be negative')\n    return age\n\ntry:\n    set_age(-5)\nexcept ValueError as e:\n    print(f'Error: {e}')",
+            "output": "Error: Age cannot be negative"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "编写代码尝试将字符串 'abc' 转换为整数，捕获 ValueError 异常并打印 'Conversion failed'",
+          "starter_code": "# 尝试转换并捕获异常\n",
+          "expected_output": "Conversion failed",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 divide(a, b)，如果 b 为 0 则抛出 ValueError('Cannot divide by zero')，否则返回 a/b。调用 divide(10, 0) 并捕获异常打印错误信息",
+          "starter_code": "# 定义 divide 函数\n\n# 调用并捕获异常\n",
+          "expected_output": "Cannot divide by zero",
+          "validation_type": "output"
+        },
+        {
+          "task": "编写代码，尝试访问列表 [1, 2, 3] 的索引 10，捕获 IndexError 并打印 'Index out of range'",
+          "starter_code": "# 捕获 IndexError\n",
+          "expected_output": "Index out of range",
+          "validation_type": "output"
+        },
+        {
+          "task": "编写代码，尝试访问字典 {'a': 1} 的键 'b'，捕获 KeyError 并打印 'Key not found'",
+          "starter_code": "# 捕获 KeyError\n",
+          "expected_output": "Key not found",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "modules",
+      "title": "模块与导入",
+      "sections": [
+        {
+          "title": "什么是模块？",
+          "content": "模块是包含 Python 代码的文件（.py），用于组织和复用代码。\n\n导入方式：\n- import module — 导入整个模块\n- from module import name — 导入特定内容\n- from module import name as alias — 导入并重命名\n- import module as alias — 导入模块并重命名",
+          "example": {
+            "code": "import math\nprint(math.pi)\nprint(math.sqrt(16))\n\nfrom datetime import datetime\nnow = datetime.now()\nprint(type(now))",
+            "output": "3.141592653589793\n4.0\n<class 'datetime.datetime'>"
+          }
+        },
+        {
+          "title": "常用标准库",
+          "content": "Python 有丰富的标准库（'自带电池'哲学）：\n\n- math — 数学函数\n- random — 随机数\n- datetime — 日期时间\n- os — 操作系统接口\n- sys — 系统相关\n- json — JSON 处理\n- re — 正则表达式\n- collections — 额外数据结构\n- itertools — 迭代工具\n- functools — 函数工具",
+          "example": {
+            "code": "import random\nprint(random.randint(1, 10))\n\nfrom collections import Counter\ncounts = Counter('hello world')\nprint(counts.most_common(3))",
+            "output": "X\n[('l', 3), ('o', 2), ('h', 1)]"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "导入 math 模块，打印 math.pi 的值（保留 5 位小数，使用 f-string 格式化）",
+          "starter_code": "import math\n# 格式化打印 pi\n",
+          "expected_output": "3.14159",
+          "validation_type": "output"
+        },
+        {
+          "task": "导入 random 模块，设置随机种子为 42（random.seed(42)），然后打印 random.randint(1, 100) 的结果",
+          "starter_code": "import random\n# 设置种子并生成随机数\n",
+          "expected_output": "82",
+          "validation_type": "output"
+        },
+        {
+          "task": "使用 collections.Counter 统计字符串 'abracadabra' 中每个字符的出现次数，打印 Counter 对象",
+          "starter_code": "from collections import Counter\n# 统计字符频率\n",
+          "expected_output": "Counter({'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "file-operations",
+      "title": "文件操作",
+      "sections": [
+        {
+          "title": "读写文件",
+          "content": "Python 提供了简单的文件读写功能。\n\n文件模式：\n- 'r'：读取（默认）\n- 'w'：写入（覆盖已有内容）\n- 'a'：追加\n- 'r+'：读写\n- 'b'：二进制模式（如 'rb', 'wb'）\n\n始终使用 with 语句确保文件被正确关闭。",
+          "example": {
+            "code": "with open('example.txt', 'w') as f:\n    f.write('Line 1\\n')\n    f.write('Line 2\\n')\n\nwith open('example.txt', 'r') as f:\n    content = f.read()\n    print(content.strip())",
+            "output": "Line 1\nLine 2"
+          }
+        },
+        {
+          "title": "逐行读取",
+          "content": "对于大文件，逐行读取更节省内存：\n- for line in f: — 逐行遍历\n- f.readlines() — 读取所有行到列表\n- f.readline() — 读取一行",
+          "example": {
+            "code": "with open('example.txt', 'w') as f:\n    f.write('apple\\nbanana\\norange\\n')\n\nwith open('example.txt', 'r') as f:\n    for line in f:\n        print(line.strip())",
+            "output": "apple\nbanana\norange"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "创建一个文件 'numbers.txt'，写入数字 1 到 5（每行一个），然后读取所有数字并打印它们的和",
+          "starter_code": "# 写入数字到文件\n\n\n# 读取并计算和\n",
+          "expected_output": "15",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建文件 'data.txt'，写入三行：'hello'、'world'、'python'，然后逐行读取并打印每行的长度",
+          "starter_code": "# 写入文件\n\n\n# 逐行读取并打印长度\n",
+          "expected_output": "5\n5\n6",
+          "validation_type": "output"
+        },
+        {
+          "task": "创建文件 'log.txt'，先写入 'First line\\n'，然后以追加模式打开，写入 'Second line\\n'，最后读取并打印全部内容",
+          "starter_code": "# 写入第一行\n\n# 追加第二行\n\n# 读取并打印\n",
+          "expected_output": "First line\nSecond line",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "variables"
+    },
+    {
+      "id": "iterators",
+      "title": "迭代器协议",
+      "sections": [
+        {
+          "title": "什么是迭代器？",
+          "content": "迭代器是实现 __iter__ 和 __next__ 方法的对象。\n\n- __iter__ 返回迭代器本身\n- __next__ 返回下一个值，没有更多值时抛出 StopIteration\n\nfor 循环在底层使用迭代器协议。所有可迭代对象（列表、字典、字符串等）都可以通过 iter() 转为迭代器。",
+          "example": {
+            "code": "class Counter:\n    def __init__(self, max):\n        self.max = max\n        self.current = 0\n    \n    def __iter__(self):\n        return self\n    \n    def __next__(self):\n        if self.current >= self.max:\n            raise StopIteration\n        self.current += 1\n        return self.current\n\nfor i in Counter(5):\n    print(i)",
+            "output": "1\n2\n3\n4\n5"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个 Fibonacci 迭代器类，生成不超过 100 的斐波那契数。使用 for 循环遍历并打印每个数",
+          "starter_code": "# 定义 Fibonacci 迭代器类\n\n\n# 遍历并打印\n",
+          "expected_output": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个 Reverse 迭代器类，接受一个列表，反向遍历其中的元素。使用它打印 [1, 2, 3, 4, 5] 的反序",
+          "starter_code": "# 定义 Reverse 迭代器类\n\n\n# 测试\n",
+          "expected_output": "5\n4\n3\n2\n1",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "generators"
+    },
+    {
+      "id": "type-hints",
+      "title": "类型提示",
+      "sections": [
+        {
+          "title": "什么是类型提示？",
+          "content": "类型提示（Type Hints）是 Python 3.5 引入的功能，用于标注变量和函数的类型。\n\n类型提示不会影响运行时行为，但能：\n- 提高代码可读性\n- 配合 IDE 提供智能补全\n- 配合 mypy 等工具进行静态类型检查\n\n常用类型：\n- 基本类型：int, float, str, bool\n- 容器类型：List[int], Dict[str, int], Tuple[int, str]\n- 可选类型：Optional[str]（可以是 str 或 None）\n- 联合类型：Union[int, float]（可以是 int 或 float）\n- 可调用：Callable[[int], str]",
+          "example": {
+            "code": "from typing import List, Optional\n\ndef greet(name: str) -> str:\n    return f'Hello, {name}!'\n\ndef find_item(items: List[str], target: str) -> Optional[int]:\n    for i, item in enumerate(items):\n        if item == target:\n            return i\n    return None\n\nprint(greet('Alice'))\nprint(find_item(['a', 'b', 'c'], 'b'))",
+            "output": "Hello, Alice!\n1"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个函数 multiply(a: float, b: float) -> float，返回两数乘积。调用 multiply(2.5, 4) 并打印结果",
+          "starter_code": "# 定义带类型提示的函数\n\n# 调用并打印\n",
+          "expected_output": "10.0",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义一个函数 first_element(items: list) -> int | None，返回列表的第一个元素，如果列表为空则返回 None。打印 first_element([10, 20, 30]) 和 first_element([])",
+          "starter_code": "# 定义函数\n\n# 测试\n",
+          "expected_output": "10\nNone",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "functions"
+    },
+    {
+      "id": "dataclasses",
+      "title": "数据类（Dataclass）",
+      "sections": [
+        {
+          "title": "什么是数据类？",
+          "content": "dataclass 装饰器（Python 3.7+）自动生成 __init__、__repr__、__eq__ 等方法，简化数据容器类的创建。\n\n使用 @dataclass 装饰类定义，字段使用类型提示声明。\n\n常用参数：\n- frozen=True — 不可变（类似元组）\n- order=True — 自动生成比较方法",
+          "example": {
+            "code": "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float\n    y: float\n    \n    def distance_from_origin(self):\n        return (self.x**2 + self.y**2) ** 0.5\n\np = Point(3, 4)\nprint(p)\nprint(p.distance_from_origin())",
+            "output": "Point(x=3, y=4)\n5.0"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "使用 @dataclass 定义一个 Book 类，有 title（str）、author（str）和 pages（int）。创建一本书并打印它",
+          "starter_code": "from dataclasses import dataclass\n\n# 定义 Book 数据类\n\n\n# 创建实例并打印\n",
+          "expected_contains": ["@dataclass", "class Book"],
+          "validation_type": "contains"
+        },
+        {
+          "task": "使用 @dataclass 定义一个 Product 类，有 name（str）、price（float）和 quantity（int，默认值为 0）。创建 Product('Laptop', 999.99) 并打印",
+          "starter_code": "from dataclasses import dataclass\n\n# 定义 Product 数据类\n\n\n# 创建实例并打印\n",
+          "expected_output": "Product(name='Laptop', price=999.99, quantity=0)",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "classes"
+    },
+    {
+      "id": "async-basics",
+      "title": "异步编程基础",
+      "sections": [
+        {
+          "title": "什么是异步编程？",
+          "content": "异步编程用于处理 I/O 密集型任务（网络请求、文件读写等），提高程序效率。\n\n关键概念：\n- async def — 定义协程函数（coroutine）\n- await — 等待异步操作完成\n- asyncio.run() — 运行异步程序的入口点\n\n异步让程序在等待 I/O 时不被阻塞，可以处理其他任务。",
+          "example": {
+            "code": "import asyncio\n\nasync def say_hello():\n    await asyncio.sleep(0.1)\n    return 'Hello!'\n\nasync def main():\n    result = await say_hello()\n    print(result)\n\nasyncio.run(main())",
+            "output": "Hello!"
+          }
+        },
+        {
+          "title": "并发执行",
+          "content": "使用 asyncio.gather() 可以同时运行多个协程：\n\nresults = await asyncio.gather(task1, task2, task3)",
+          "example": {
+            "code": "import asyncio\n\nasync def task(name, delay):\n    await asyncio.sleep(delay)\n    return f'{name} done'\n\nasync def main():\n    results = await asyncio.gather(\n        task('A', 0.1),\n        task('B', 0.2),\n        task('C', 0.3)\n    )\n    for r in results:\n        print(r)\n\nasyncio.run(main())",
+            "output": "A done\nB done\nC done"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "task": "定义一个异步函数 countdown(n)，从 n 倒数到 1（不需要实际延迟），将所有数字收集到列表中并返回。使用 asyncio.run 运行 countdown(3) 并打印结果",
+          "starter_code": "import asyncio\n\n# 定义 countdown 异步函数\n\n\n# 运行异步程序\n",
+          "expected_output": "[3, 2, 1]",
+          "validation_type": "output"
+        },
+        {
+          "task": "定义两个异步函数 fetch_a() 返回 'A' 和 fetch_b() 返回 'B'，在 main 中使用 asyncio.gather 并发执行它们，打印结果列表",
+          "starter_code": "import asyncio\n\n# 定义异步函数\n\n\n# 并发执行\n",
+          "expected_output": "['A', 'B']",
+          "validation_type": "output"
+        }
+      ],
+      "topic": "functions"
+    }
+  ]
+}

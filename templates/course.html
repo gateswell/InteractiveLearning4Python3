@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.title }} - Python 学习平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css">
+</head>
+<body>
+    <header class="course-header">
+        <a href="/" class="back-link">← 返回课程列表</a>
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.description }}</p>
+    </header>
+
+    <div class="course-layout">
+        <aside class="sidebar">
+            <h3>课程目录</h3>
+            <ul id="lesson-list">
+                {% for lesson in course.lessons %}
+                <li class="lesson-item {% if loop.first %}active{% endif %}"
+                    data-lesson-id="{{ lesson.id }}"
+                    onclick="loadLesson('{{ lesson.id }}')">
+                    <span class="lesson-number">{{ loop.index }}</span>
+                    <span class="lesson-title">{{ lesson.title }}</span>
+                    <span class="lesson-status" id="status-{{ lesson.id }}"></span>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <main class="lesson-content">
+            <div id="lesson-container">
+                <div class="lesson-theory" id="theory-section">
+                    <h2 id="lesson-title"></h2>
+                    <div id="lesson-sections"></div>
+                    <div id="lesson-example"></div>
+                </div>
+
+                <div class="lesson-exercise" id="exercise-section">
+                    <div class="exercise-header">
+                        <h3>动手练习</h3>
+                        <div id="exercise-progress" class="exercise-progress"></div>
+                    </div>
+
+                    <div class="exercise-nav" id="exercise-nav"></div>
+
+                    <div class="exercise-task-box">
+                        <p id="exercise-task"></p>
+                    </div>
+
+                    <div id="exercise-hint" class="hint-box" style="display: none;"></div>
+
+                    <div class="editor-container">
+                        <div class="editor-header">
+                            <span>Python 代码编辑器</span>
+                            <div class="editor-actions">
+                                <button onclick="resetCode()" class="btn btn-secondary">重置</button>
+                                <button onclick="runCode()" class="btn btn-primary">运行代码</button>
+                            </div>
+                        </div>
+                        <textarea id="code-editor"></textarea>
+                    </div>
+
+                    <div class="output-container">
+                        <div class="output-header">
+                            <span>输出结果</span>
+                            <button onclick="clearOutput()" class="btn btn-small">清空</button>
+                        </div>
+                        <div id="output" class="output"></div>
+                    </div>
+
+                    <div id="feedback" class="feedback" style="display: none;"></div>
+
+                    <div class="exercise-actions">
+                        <button onclick="prevExercise()" id="prev-btn" class="btn btn-secondary" style="display: none;">
+                            ← 上一题
+                        </button>
+                        <button onclick="nextExercise()" id="next-btn" class="btn btn-success" style="display: none;">
+                            下一题 →
+                        </button>
+                        <button onclick="nextLesson()" id="next-lesson-btn" class="btn btn-success" style="display: none;">
+                            下一课 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+    <script>
+        const courseId = '{{ course.id }}';
+        const courseLessons = {{ course.lessons | tojson }};
+        let editor;
+        let currentLesson = null;
+        let currentExerciseIndex = 0;
+        let exerciseAttempts = 0;
+        let exerciseResults = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            editor = CodeMirror.fromTextArea(document.getElementById('code-editor'), {
+                mode: 'python',
+                theme: 'monokai',
+                lineNumbers: true,
+                autoCloseBrackets: true,
+                matchBrackets: true,
+                indentUnit: 4,
+                tabSize: 4,
+                indentWithTabs: false,
+                lineWrapping: true
+            });
+
+            loadProgress();
+            loadLesson(courseLessons[0].id);
+        });
+
+        async function loadLesson(lessonId) {
+            document.querySelectorAll('.lesson-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.lessonId === lessonId) {
+                    item.classList.add('active');
+                }
+            });
+
+            try {
+                const response = await fetch(`/api/course/${courseId}/lesson/${lessonId}`);
+                const lesson = await response.json();
+                currentLesson = lesson;
+                currentExerciseIndex = 0;
+                exerciseAttempts = 0;
+                exerciseResults = new Array(lesson.exercises ? lesson.exercises.length : 0).fill(false);
+
+                document.getElementById('lesson-title').textContent = lesson.title;
+
+                const sectionsContainer = document.getElementById('lesson-sections');
+                if (lesson.sections && lesson.sections.length > 0) {
+                    sectionsContainer.innerHTML = lesson.sections.map((section, i) => `
+                        <div class="theory-section">
+                            <h3>${section.title}</h3>
+                            <div>${formatDescription(section.content)}</div>
+                            ${section.example ? `
+                                <div class="example-block">
+                                    <h5>示例代码</h5>
+                                    <pre class="example-code"><code>${escapeHtml(section.example.code)}</code></pre>
+                                    <p class="example-output">输出: <code>${escapeHtml(section.example.output)}</code></p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+                } else if (lesson.description) {
+                    sectionsContainer.innerHTML = `<div class="theory-section"><div>${formatDescription(lesson.description)}</div></div>`;
+                }
+
+                document.getElementById('lesson-example').innerHTML = '';
+
+                if (lesson.exercises && lesson.exercises.length > 0) {
+                    renderExerciseNav();
+                    loadExercise(0);
+                }
+
+                saveProgress(lessonId);
+            } catch (error) {
+                console.error('加载课程失败:', error);
+            }
+        }
+
+        function renderExerciseNav() {
+            const exercises = currentLesson.exercises;
+            const nav = document.getElementById('exercise-nav');
+            const progress = document.getElementById('exercise-progress');
+
+            nav.innerHTML = exercises.map((_, i) => `
+                <button class="exercise-dot ${i === 0 ? 'active' : ''} ${exerciseResults[i] ? 'completed' : ''}"
+                        onclick="loadExercise(${i})"
+                        id="dot-${i}">
+                    ${i + 1}
+                </button>
+            `).join('');
+
+            const completed = exerciseResults.filter(r => r).length;
+            progress.textContent = `${completed}/${exercises.length} 已完成`;
+        }
+
+        function loadExercise(index) {
+            const exercises = currentLesson.exercises;
+            if (!exercises || index >= exercises.length) return;
+
+            currentExerciseIndex = index;
+            const exercise = exercises[index];
+            exerciseAttempts = 0;
+
+            document.querySelectorAll('.exercise-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+
+            document.getElementById('exercise-task').textContent = exercise.task;
+            editor.setValue(exercise.starter_code || '');
+            document.getElementById('exercise-hint').style.display = 'none';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('prev-btn').style.display = index > 0 ? 'inline-block' : 'none';
+            document.getElementById('next-lesson-btn').style.display = 'none';
+
+            if (exerciseResults[index]) {
+                document.getElementById('next-btn').style.display = 'inline-block';
+                showFeedback('success', '这道题已完成！你可以继续下一题。');
+            }
+
+            clearOutput();
+        }
+
+        async function runCode() {
+            const exercises = currentLesson.exercises;
+            const exercise = exercises[currentExerciseIndex];
+            const code = editor.getValue();
+            const output = document.getElementById('output');
+            const feedback = document.getElementById('feedback');
+
+            output.textContent = '运行中...';
+            output.className = 'output running';
+            feedback.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/execute', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        code: code,
+                        expected: exercise.expected_output || exercise.expected_contains,
+                        validation_type: exercise.validation_type || 'output'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    output.textContent = result.error;
+                    output.className = 'output error';
+                    showFeedback('error', getErrorFeedback(result));
+                } else if (result.is_correct !== undefined) {
+                    output.textContent = result.output || '(无输出)';
+                    if (result.is_correct) {
+                        output.className = 'output success';
+                        exerciseResults[currentExerciseIndex] = true;
+                        updateDot(currentExerciseIndex, true);
+                        updateProgress();
+
+                        const allDone = exerciseResults.every(r => r);
+                        if (allDone) {
+                            showFeedback('success', '太棒了！你已完成本节所有练习！');
+                            document.getElementById('next-btn').style.display = 'none';
+                            document.getElementById('next-lesson-btn').style.display = 'inline-block';
+                        } else {
+                            showFeedback('success', '正确！继续下一题吧。');
+                            document.getElementById('next-btn').style.display = 'inline-block';
+                        }
+                        markLessonComplete();
+                    } else {
+                        output.className = 'output warning';
+                        exerciseAttempts++;
+                        const hint = getHint(exercise);
+                        showFeedback('warning', '结果不正确，请检查你的代码。' + hint);
+
+                        if (exerciseAttempts >= 2) {
+                            showHint(exercise);
+                        }
+                    }
+                } else {
+                    output.textContent = result.output || '(无输出)';
+                    output.className = 'output';
+                }
+            } catch (error) {
+                output.textContent = '执行失败: ' + error.message;
+                output.className = 'output error';
+            }
+        }
+
+        function getErrorFeedback(result) {
+            let msg = `错误: ${result.error}`;
+            if (result.hint) {
+                msg += `\n\n提示: ${result.hint}`;
+            }
+            if (result.line) {
+                msg += `\n位置: 第 ${result.line} 行`;
+            }
+            return msg;
+        }
+
+        function getHint(exercise) {
+            const hints = {
+                'variables': ['使用 = 运算符进行赋值', '使用 print() 函数输出变量值', '变量名要区分大小写'],
+                'strings': ['使用 + 拼接字符串', '使用 .upper() 转大写，.lower() 转小写', '使用 f-string 格式化：f"Hello {name}"'],
+                'lists': ['使用 [] 创建列表', '使用 append() 添加元素', '索引从 0 开始'],
+                'loops': ['for 循环遍历序列', 'while 循环需要条件表达式', '使用 range(start, end) 生成数字序列'],
+                'functions': ['使用 def 定义函数', '使用 return 返回值', '参数可以有默认值'],
+                'classes': ['使用 class 定义类', '__init__ 是构造方法', 'self 代表实例本身'],
+                'decorators': ['装饰器是一个返回函数的函数', '使用 @ 语法糖应用装饰器'],
+                'generators': ['使用 yield 返回值而不是 return', '生成器惰性求值，节省内存']
+            };
+            const topic = currentLesson?.topic || 'general';
+            const topicHints = hints[topic] || ['仔细阅读题目要求', '检查语法是否正确'];
+            const hintIndex = Math.min(exerciseAttempts - 1, topicHints.length - 1);
+            if (hintIndex >= 0) {
+                return `\n提示: ${topicHints[hintIndex]}`;
+            }
+            return '';
+        }
+
+        function showHint(exercise) {
+            const hintBox = document.getElementById('exercise-hint');
+            hintBox.textContent = '提示: ' + getHint(exercise).replace('提示: ', '');
+            hintBox.style.display = 'block';
+        }
+
+        function showFeedback(type, message) {
+            const feedback = document.getElementById('feedback');
+            feedback.className = `feedback feedback-${type}`;
+            feedback.innerHTML = message.replace(/\n/g, '<br>');
+            feedback.style.display = 'block';
+        }
+
+        function resetCode() {
+            const exercises = currentLesson.exercises;
+            const exercise = exercises[currentExerciseIndex];
+            if (exercise) {
+                editor.setValue(exercise.starter_code || '');
+            }
+        }
+
+        function clearOutput() {
+            document.getElementById('output').textContent = '';
+            document.getElementById('output').className = 'output';
+            document.getElementById('feedback').style.display = 'none';
+        }
+
+        function nextExercise() {
+            const exercises = currentLesson.exercises;
+            if (currentExerciseIndex < exercises.length - 1) {
+                loadExercise(currentExerciseIndex + 1);
+            }
+        }
+
+        function prevExercise() {
+            if (currentExerciseIndex > 0) {
+                loadExercise(currentExerciseIndex - 1);
+            }
+        }
+
+        function updateDot(index, completed) {
+            const dot = document.getElementById(`dot-${index}`);
+            if (dot) {
+                dot.classList.toggle('completed', completed);
+            }
+        }
+
+        function updateProgress() {
+            const completed = exerciseResults.filter(r => r).length;
+            const total = exerciseResults.length;
+            document.getElementById('exercise-progress').textContent = `${completed}/${total} 已完成`;
+        }
+
+        function nextLesson() {
+            const currentIndex = courseLessons.findIndex(l => l.id === currentLesson.id);
+            if (currentIndex < courseLessons.length - 1) {
+                loadLesson(courseLessons[currentIndex + 1].id);
+                window.scrollTo(0, 0);
+            } else {
+                alert('恭喜！你已完成本课程的所有内容。');
+            }
+        }
+
+        async function loadProgress() {
+            try {
+                const response = await fetch(`/api/course/${courseId}/progress`);
+                const progress = await response.json();
+                progress.completed_lessons?.forEach(lessonId => {
+                    const statusEl = document.getElementById(`status-${lessonId}`);
+                    if (statusEl) {
+                        statusEl.textContent = '✓';
+                        statusEl.classList.add('completed');
+                    }
+                });
+            } catch (error) {
+                console.error('加载进度失败:', error);
+            }
+        }
+
+        async function saveProgress(lessonId) {
+            try {
+                await fetch('/api/progress/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        course_id: courseId,
+                        lesson_id: lessonId,
+                        completed: false
+                    })
+                });
+            } catch (error) {
+                console.error('保存进度失败:', error);
+            }
+        }
+
+        async function markLessonComplete() {
+            if (!currentLesson) return;
+            try {
+                await fetch('/api/progress/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        course_id: courseId,
+                        lesson_id: currentLesson.id,
+                        completed: true
+                    })
+                });
+                const statusEl = document.getElementById(`status-${currentLesson.id}`);
+                if (statusEl) {
+                    statusEl.textContent = '✓';
+                    statusEl.classList.add('completed');
+                }
+            } catch (error) {
+                console.error('标记完成失败:', error);
+            }
+        }
+
+        function formatDescription(desc) {
+            return desc.replace(/\n/g, '<br>');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
